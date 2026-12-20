@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AndikaStore - Cloud VPS Performa Tinggi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090f',
+                        surface: '#0d111d',
+                        cyanNeon: '#00f0ff',
+                        violetNeon: '#8b5cf6',
+                        emeraldNeon: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Background Grid & Glow Effects */
+        body {
+            background-color: #07090f;
+            color: #e2e8f0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(13, 17, 29, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.12);
+        }
+
+        .popular-card {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(0, 240, 255, 0.08));
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.18), inset 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #00f0ff, #8b5cf6, #00f0ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 6s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .glow-orb-cyan {
+            position: fixed;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -120px;
+            left: -120px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-orb-violet {
+            position: fixed;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: -100px;
+            right: -120px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+
+        /* Pulse Indicator */
+        .ping-dot {
+            position: relative;
+            display: inline-flex;
+        }
+        .ping-dot::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: #10b981;
+            opacity: 0.7;
+            animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        /* Smooth Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 280px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Price Transition */
+        .price-animate {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .price-updating {
+            opacity: 0.25;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyanNeon/30 selection:text-white">
+
+    <!-- Background Ambient Glows -->
+    <div class="glow-orb-cyan"></div>
+    <div class="glow-orb-violet"></div>
+
+    <!-- 1. Navbar Responsif -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon to-violetNeon flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.35)] group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-obsidian text-lg"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-white">Andika<span class="text-cyanNeon">Store</span></span>
+                        <span class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">Cloud Infrastructure</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-cyanNeon transition-colors">Beranda</a>
+                    <a href="#paket" class="hover:text-cyanNeon transition-colors">Paket VPS</a>
+                    <a href="#fitur" class="hover:text-cyanNeon transition-colors">Fitur</a>
+                    <a href="#lokasi" class="hover:text-cyanNeon transition-colors">Lokasi Server</a>
+                    <a href="#faq" class="hover:text-cyanNeon transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#paket" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-bold text-sm hover:opacity-90 hover:shadow-[0_0_22px_rgba(0,240,255,0.4)] transition-all">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesan Sekarang</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl glass-card text-slate-200 hover:text-cyanNeon transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-xl px-4 py-4 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-cyanNeon font-medium">Beranda</a>
+            <a href="#paket" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-cyanNeon font-medium">Paket VPS</a>
+            <a href="#fitur" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-cyanNeon font-medium">Fitur</a>
+            <a href="#lokasi" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-cyanNeon font-medium">Lokasi Server</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-cyanNeon font-medium">FAQ</a>
+            <a href="#paket" class="mobile-link mt-2 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-bold">
+                <i class="fa-solid fa-cart-shopping"></i> Pesan Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 sm:pt-32">
+
+        <!-- 2. Hero Section -->
+        <section id="beranda" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-emeraldNeon/30 text-xs sm:text-sm font-medium text-emeraldNeon mb-6">
+                        <span class="ping-dot w-2.5 h-2.5 rounded-full bg-emeraldNeon"></span>
+                        <span>Semua Node Server Online &bull; Instant Deploy 60 Detik</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-6">
+                        Cloud VPS Performa Tinggi untuk <span class="text-gradient">Proyek Tanpa Batas</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Didukung penyimpanan <strong class="text-slate-200">NVMe SSD Enterprise</strong>, proteksi <strong class="text-slate-200">Anti-DDoS otomatis</strong>, dan jaminan <strong class="text-slate-200">Uptime 99.9%</strong>. Ideal untuk website, API, aplikasi bisnis, server game, dan bot 24/7.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-extrabold text-sm sm:text-base shadow-[0_0_25px_rgba(0,240,255,0.35)] hover:scale-[1.02] transition-all">
+                            <i class="fa-solid fa-server"></i>
+                            <span>Lihat Paket VPS</span>
+                        </a>
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20AndikaStore,%20saya%20ingin%20konsultasi%20mengenai%20paket%20VPS." target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl glass-card text-white font-semibold text-sm sm:text-base hover:border-emeraldNeon/50 hover:text-emeraldNeon transition-all">
+                            <i class="fa-brands fa-whatsapp text-emeraldNeon text-lg"></i>
+                            <span>Konsultasi WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10">
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">99.99%</div>
+                            <div class="text-xs text-slate-400">Uptime SLA</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-cyanNeon">&lt;15ms</div>
+                            <div class="text-xs text-slate-400">Latency SG / ID</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-violetNeon">24/7</div>
+                            <div class="text-xs text-slate-400">Tech Support</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-emeraldNeon">10Gbps</div>
+                            <div class="text-xs text-slate-400">Network Uplink</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Live Ping & Server Status Card -->
+                <div class="lg:col-span-5" id="lokasi">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 border border-cyanNeon/25 shadow-[0_0_40px_rgba(0,240,255,0.08)] relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-36 h-36 bg-cyanNeon/10 blur-3xl rounded-full pointer-events-none"></div>
+
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-signal text-cyanNeon"></i>
+                                <span class="font-bold text-white text-sm sm:text-base">Live Server Telemetry</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emeraldNeon/15 text-emeraldNeon text-xs font-mono font-semibold border border-emeraldNeon/30">
+                                REAL-TIME
+                            </span>
+                        </div>
+
+                        <!-- Server Nodes List -->
+                        <div class="space-y-3 mb-5">
+                            <!-- Node SG -->
+                            <div class="node-card p-3.5 rounded-xl bg-obsidian/70 border border-white/5 hover:border-cyanNeon/40 transition-all cursor-pointer" onclick="selectRegionFilter('Singapore')">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">🇸🇬</span>
+                                        <div>
+                                            <div class="text-sm font-bold text-white flex items-center gap-2">
+                                                Singapore (SG-1)
+                                                <span class="w-2 h-2 rounded-full bg-emeraldNeon"></span>
+                                            </div>
+                                            <div class="text-xs font-mono text-slate-400">AMD EPYC &bull; Tier 3+ DC</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div id="ping-sg" class="text-sm font-mono font-bold text-emeraldNeon">12 ms</div>
+                                        <div class="text-[11px] text-slate-500">Load: 18%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Node ID -->
+                            <div class="node-card p-3.5 rounded-xl bg-obsidian/70 border border-white/5 hover:border-cyanNeon/40 transition-all cursor-pointer" onclick="selectRegionFilter('Indonesia - Jakarta')">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">🇮🇩</span>
+                                        <div>
+                                            <div class="text-sm font-bold text-white flex items-center gap-2">
+                                                Indonesia (JKT-1)
+                                                <span class="w-2 h-2 rounded-full bg-emeraldNeon"></span>
+                                            </div>
+                                            <div class="text-xs font-mono text-slate-400">Intel Xeon &bull; Cyber 1 IIX</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div id="ping-id" class="text-sm font-mono font-bold text-emeraldNeon">8 ms</div>
+                                        <div class="text-[11px] text-slate-500">Load: 24%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Node JP -->
+                            <div class="node-card p-3.5 rounded-xl bg-obsidian/70 border border-white/5 hover:border-cyanNeon/40 transition-all cursor-pointer" onclick="selectRegionFilter('Japan - Tokyo')">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">🇯🇵</span>
+                                        <div>
+                                            <div class="text-sm font-bold text-white flex items-center gap-2">
+                                                Japan (TYO-1)
+                                                <span class="w-2 h-2 rounded-full bg-emeraldNeon"></span>
+                                            </div>
+                                            <div class="text-xs font-mono text-slate-400">Ryzen 9 7950X &bull; 10Gbps</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div id="ping-jp" class="text-sm font-mono font-bold text-cyanNeon">48 ms</div>
+                                        <div class="text-[11px] text-slate-500">Load: 14%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Terminal Snippet -->
+                        <div class="rounded-xl bg-[#04060a] border border-white/10 p-3.5 font-mono text-xs text-slate-300">
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon/80"></span>
+                                <span class="ml-2 text-[10px] text-slate-500">root@andikastore-node:~#</span>
+                            </div>
+                            <div class="space-y-1">
+                                <p><span class="text-cyanNeon">$</span> dd if=/dev/zero of=test bs=64k count=16k conv=fdatasync</p>
+                                <p class="text-emeraldNeon">1073741824 bytes copied, 0.34 s, 3.1 GB/s (NVMe)</p>
+                                <p><span class="text-cyanNeon">$</span> status: <span class="text-emeraldNeon">ANTI-DDOS ARMED</span> &bull; <span id="terminal-time">Online</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 & 4. Pricing & Plans Section -->
+        <section id="paket" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-cyanNeon font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase">Harga Transparan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Pilih Paket <span class="text-gradient">Cloud VPS</span> Anda</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Semua paket sudah termasuk alamat IPv4 Dedicated, akses Full Root, proteksi DDoS layer 3/4, dan aktivasi instan.</p>
+            </div>
+
+            <!-- Controls: Billing Toggle & Location Filter -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5 mb-12 glass-card p-4 sm:p-5 rounded-2xl">
+                <!-- Location Filter -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="text-xs font-semibold text-slate-400 mr-1 uppercase tracking-wider"><i class="fa-solid fa-location-dot text-cyanNeon mr-1"></i>Lokasi:</span>
+                    <button type="button" data-region="Singapore" class="region-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyanNeon/20 text-cyanNeon border border-cyanNeon/50">
+                        🇸🇬 Singapore
+                    </button>
+                    <button type="button" data-region="Indonesia - Jakarta" class="region-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-cyanNeon/40">
+                        🇮🇩 Jakarta
+                    </button>
+                    <button type="button" data-region="Japan - Tokyo" class="region-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-cyanNeon/40">
+                        🇯🇵 Tokyo
+                    </button>
+                </div>
+
+                <!-- Billing Cycle Toggle -->
+                <div class="flex items-center gap-3 bg-obsidian/80 p-1.5 rounded-xl border border-white/10">
+                    <button id="btnMonthly" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian">
+                        Bulanan
+                    </button>
+                    <button id="btnYearly" type="button" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+                        <span>Tahunan</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emeraldNeon/20 text-emeraldNeon text-[10px] font-mono border border-emeraldNeon/40">Hemat 20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Cards will be dynamically injected via JS -->
+            </div>
+        </section>
+
+        <!-- 6. Fitur Unggulan -->
+        <section id="fitur" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-violetNeon font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase">Kenapa AndikaStore?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Infrastruktur Kelas <span class="text-gradient">Enterprise</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base">Dirancang khusus untuk kecepatan tinggi, stabilitas maksimal, dan keamanan data proyek Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-cyanNeon/15 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon text-xl mb-5">
+                        <i class="fa-solid fa-hard-drive"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">NVMe SSD Enterprise</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Kecepatan baca/tulis hingga 6x lebih cepat dibanding SSD SATA biasa untuk performa database dan web tanpa lag.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-violetNeon/15 border border-violetNeon/30 flex items-center justify-center text-violetNeon text-xl mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Proteksi Anti-DDoS</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Mitigasi serangan DDoS otomatis hingga 1.2 Tbps agar server game, website, dan bot Anda tetap online setiap saat.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-emeraldNeon/15 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon text-xl mb-5">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Akses Full Root</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Kontrol penuh atas server melalui SSH atau RDP. Bebas install Docker, panel hosting, script, atau aplikasi kustom.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-cyanNeon/15 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon text-xl mb-5">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Instant Deploy 60 Detik</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Sistem provisioning otomatis memproses pesanan Anda dengan cepat. Kredensial server langsung dikirim setelah konfirmasi.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-violetNeon/15 border border-violetNeon/30 flex items-center justify-center text-violetNeon text-xl mb-5">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Backup Otomatis</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Fitur snapshot dan backup mingguan memastikan data penting Anda aman dan mudah dipulihkan kapan saja.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-emeraldNeon/15 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon text-xl mb-5">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Support Teknis 24/7</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Tim engineer AndikaStore siap membantu melalui WhatsApp kapan pun Anda menemui kendala teknis atau migrasi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ Accordion -->
+        <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-white/5">
+            <div class="text-center mb-12">
+                <span class="text-cyanNeon font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase">Pertanyaan Umum</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">FAQ <span class="text-gradient">AndikaStore</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden transition-all">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-bold text-white text-sm sm:text-base">Berapa lama waktu aktivasi VPS setelah pembayaran?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-cyanNeon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-slate-400 leading-relaxed">Setelah pembayaran dikonfirmasi via WhatsApp/QRIS, server VPS Anda akan diproses secara instan dalam waktu 1–5 menit dan detail login (IP, Username, Password) langsung dikirimkan.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden transition-all">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-bold text-white text-sm sm:text-base">Sistem operasi (OS) apa saja yang tersedia?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-cyanNeon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-slate-400 leading-relaxed">Kami menyediakan Ubuntu 24.04 LTS, Debian 12, CentOS Stream, serta Windows Server 2022. Anda juga dapat melakukan reinstall OS kapan saja dengan mudah.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden transition-all">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-bold text-white text-sm sm:text-base">Apakah saya bisa upgrade paket di kemudian hari?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-cyanNeon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-slate-400 leading-relaxed">Tentu bisa! Anda dapat melakukan upgrade CPU, RAM, maupun NVMe SSD kapan saja tanpa kehilangan data. Anda cukup membayar selisih harga paketnya saja.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden transition-all">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-bold text-white text-sm sm:text-base">Metode pembayaran apa saja yang didukung?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-cyanNeon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-slate-400 leading-relaxed">Kami menerima pembayaran melalui QRIS (semua bank & e-wallet), Transfer Bank (BCA, Mandiri, BRI), serta E-Wallet (DANA, OVO, GoPay).</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden transition-all">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-bold text-white text-sm sm:text-base">Bagaimana kebijakan garansi dan refund?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-cyanNeon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="pb-5 text-sm text-slate-400 leading-relaxed">Kami memberikan garansi uang kembali 7 hari apabila terjadi kendala teknis dari sisi infrastruktur kami yang tidak dapat diselesaikan oleh tim support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="border-t border-white/10 bg-obsidian/90 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2">
+                    <a href="#beranda" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanNeon to-violetNeon flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-obsidian"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Andika<span class="text-cyanNeon">Store</span></span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed mb-5">
+                        Penyedia layanan Cloud VPS NVMe terpercaya di Indonesia dengan performa tinggi, latency rendah, dan dukungan teknis responsif 24/7.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-300 hover:text-cyanNeon transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-300 hover:text-cyanNeon transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-300 hover:text-emeraldNeon transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#beranda" class="hover:text-cyanNeon transition-colors">Beranda</a></li>
+                        <li><a href="#paket" class="hover:text-cyanNeon transition-colors">Paket & Harga VPS</a></li>
+                        <li><a href="#fitur" class="hover:text-cyanNeon transition-colors">Fitur Unggulan</a></li>
+                        <li><a href="#faq" class="hover:text-cyanNeon transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Metode Pembayaran</h4>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">QRIS</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">BCA</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">Mandiri</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">BRI</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">DANA</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">OVO</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">GoPay</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 <strong class="text-slate-300">AndikaStore</strong>. Seluruh hak cipta dilindungi.</p>
+                <p class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emeraldNeon"></span>
+                    <span>All systems operational &bull; Powered by Cloud NVMe</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. Modal Checkout Interaktif -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card bg-surface border border-cyanNeon/30 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-[0_0_50px_rgba(0,240,255,0.18)]">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 bg-surface/95 backdrop-blur-md z-10">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">Konfigurasi Pesanan VPS</h3>
+                    <p id="modalPlanSubtitle" class="text-xs text-cyanNeon font-mono">Paket: Pro Developer</p>
+                </div>
+                <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <form id="checkoutForm" class="p-5 space-y-5">
+                <!-- Selected Plan Summary -->
+                <div class="p-4 rounded-xl bg-obsidian/80 border border-white/10 flex items-center justify-between">
+                    <div>
+                        <div id="summaryPlanName" class="font-bold text-white">Pro Developer</div>
+                        <div id="summaryPlanSpec" class="text-xs text-slate-400">2 vCPU &bull; 4 GB RAM &bull; 80 GB NVMe</div>
+                    </div>
+                    <div class="text-right">
+                        <div id="summaryPrice" class="font-mono font-extrabold text-cyanNeon text-lg">Rp 165.000</div>
+                        <div id="summaryCycle" class="text-[11px] text-slate-400">/ bulan</div>
+                    </div>
+                </div>
+
+                <!-- OS Selector -->
+                <div>
+                    <label for="osSelect" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Sistem Operasi (OS)</label>
+                    <select id="osSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                        <option value="Ubuntu 24.04 LTS">Ubuntu 24.04 LTS (Recommended)</option>
+                        <option value="Debian 12">Debian 12 Bookworm</option>
+                        <option value="CentOS Stream 9">CentOS Stream 9</option>
+                        <option value="Windows Server 2022">Windows Server 2022 (RDP)</option>
+                    </select>
+                </div>
+
+                <!-- Location Selector -->
+                <div>
+                    <label for="locationSelect" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Lokasi Server</label>
+                    <select id="locationSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                        <option value="Singapore">🇸🇬 Singapore (SG-1)</option>
+                        <option value="Indonesia - Jakarta">🇮🇩 Indonesia - Jakarta (JKT-1)</option>
+                        <option value="Japan - Tokyo">🇯🇵 Japan - Tokyo (TYO-1)</option>
+                    </select>
+                </div>
+
+                <!-- Hostname -->
+                <div>
+                    <label for="hostnameInput" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Hostname Server</label>
+                    <input type="text" id="hostnameInput" placeholder="contoh: server-web-01" value="srv-andika-01" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm font-mono focus:outline-none focus:border-cyanNeon transition-colors">
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                    <label for="paymentSelect" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Metode Pembayaran</label>
+                    <select id="paymentSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                        <option value="QRIS (All Bank & E-Wallet)">QRIS (Semua Bank & E-Wallet)</option>
+                        <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                        <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+                        <option value="Transfer Bank BRI">Transfer Bank BRI</option>
+                        <option value="E-Wallet DANA">E-Wallet DANA</option>
+                        <option value="E-Wallet OVO">E-Wallet OVO</option>
+                        <option value="E-Wallet GoPay">E-Wallet GoPay</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-emeraldNeon to-cyanNeon text-obsidian font-extrabold text-sm sm:text-base shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:opacity-95 transition-all">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Kirim Pesanan via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Paket VPS AndikaStore
+        const vpsPlans = [
+            {
+                id: 'starter-nano',
+                name: 'Starter Nano',
+                desc: 'Cocok untuk belajar Linux, bot ringan, atau web portofolio.',
+                monthlyPrice: 45000,
+                popular: false,
+                specs: [
+                    '1 vCPU Core',
+                    '1 GB RAM DDR4',
+                    '20 GB NVMe SSD',
+                    '1 TB Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Anti-DDoS Standard'
+                ]
+            },
+            {
+                id: 'basic-cloud',
+                name: 'Basic Cloud',
+                desc: 'Ideal untuk blog WordPress, landing page, dan aplikasi kecil.',
+                monthlyPrice: 85000,
+                popular: false,
+                specs: [
+                    '1 vCPU Core',
+                    '2 GB RAM DDR4',
+                    '40 GB NVMe SSD',
+                    '2 TB Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Anti-DDoS Standard'
+                ]
+            },
+            {
+                id: 'pro-developer',
+                name: 'Pro Developer',
+                desc: 'Pilihan terbaik untuk developer, REST API, toko online, dan Docker.',
+                monthlyPrice: 165000,
+                popular: true,
+                specs: [
+                    '2 vCPU Core',
+                    '4 GB RAM DDR4',
+                    '80 GB NVMe SSD',
+                    '4 TB Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Anti-DDoS Pro + Backup'
+                ]
+            },
+            {
+                id: 'business-core',
+                name: 'Business Core',
+                desc: 'Performa stabil untuk sistem bisnis, ERP, dan trafik tinggi.',
+                monthlyPrice: 315000,
+                popular: false,
+                specs: [
+                    '4 vCPU Core',
+                    '8 GB RAM DDR4',
+                    '160 GB NVMe SSD',
+                    '6 TB Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Anti-DDoS Pro + Backup'
+                ]
+            },
+            {
+                id: 'turbo-gaming',
+                name: 'Turbo Gaming / Bot',
+                desc: 'Frekuensi CPU tinggi untuk Minecraft, FiveM, dan bot 24/7.',
+                monthlyPrice: 550000,
+                popular: false,
+                specs: [
+                    '4 vCPU High Freq',
+                    '16 GB RAM DDR5',
+                    '240 GB NVMe SSD',
+                    '8 TB Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Anti-DDoS Gaming Grade'
+                ]
+            },
+            {
+                id: 'enterprise-extreme',
+                name: 'Enterprise Extreme',
+                desc: 'Tenaga maksimal untuk platform SaaS, big database, dan cluster.',
+                monthlyPrice: 980000,
+                popular: false,
+                specs: [
+                    '8 vCPU Core',
+                    '32 GB RAM DDR5',
+                    '500 GB NVMe SSD',
+                    'Unlimited Bandwidth',
+                    '1 Dedicated IPv4',
+                    'Priority Support 24/7'
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let isYearly = false;
+        let selectedRegion = 'Singapore';
+        let activePlan = null;
+
+        // Helper Format Rupiah
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        // Hitung Harga berdasarkan periode (Diskon 20% untuk tahunan)
+        function calculatePrice(monthlyPrice) {
+            if (isYearly) {
+                const discountedMonthly = Math.round(monthlyPrice * 0.8);
+                return {
+                    display: discountedMonthly,
+                    total: discountedMonthly * 12,
+                    label: '/ bulan (dibayar tahunan)'
+                };
+            }
+            return {
+                display: monthlyPrice,
+                total: monthlyPrice,
+                label: '/ bulan'
+            };
+        }
+
+        // Render Kartu Paket VPS
+        function renderPlans() {
+            const grid = document.getElementById('pricingGrid');
+            grid.innerHTML = vpsPlans.map(plan => {
+                const pricing = calculatePrice(plan.monthlyPrice);
+                const cardClass = plan.popular 
+                    ? 'popular-card relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 lg:-translate-y-2' 
+                    : 'glass-card relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1';
+
+                const btnClass = plan.popular
+                    ? 'w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-extrabold text-sm shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:opacity-95 transition-all'
+                    : 'w-full py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-bold text-sm hover:bg-cyanNeon/15 hover:border-cyanNeon/50 hover:text-cyanNeon transition-all';
+
+                return `
+                    <div class="${cardClass}">
+                        ${plan.popular ? `
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian text-xs font-extrabold tracking-wider uppercase shadow-lg">
+                                <i class="fa-solid fa-fire mr-1"></i> Terlaris
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-extrabold text-white">${plan.name}</h3>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-cyanNeon border border-white/10">
+                                    ${selectedRegion.split(' ')[0]}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 mb-6 min-h-[40px]">${plan.desc}</p>
+
+                            <div class="mb-6 pb-6 border-b border-white/10">
+                                ${isYearly ? `<div class="text-xs font-mono text-slate-500 line-through mb-1">${formatRupiah(plan.monthlyPrice)} / bulan</div>` : ''}
+                                <div class="flex items-baseline gap-1.5 price-animate">
+                                    <span class="text-3xl font-extrabold font-mono text-white">${formatRupiah(pricing.display)}</span>
+                                    <span class="text-xs text-slate-400">${isYearly ? '/ bln' : '/ bulan'}</span>
+                                </div>
+                                <div class="text-[11px] text-emeraldNeon font-mono mt-1 h-4">
+                                    ${isYearly ? `Total ${formatRupiah(pricing.total)} / tahun (Hemat 20%)` : ''}
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 mb-8">
+                                ${plan.specs.map(spec => `
+                                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                                        <i class="fa-solid fa-circle-check text-cyanNeon text-xs"></i>
+                                        <span>${spec}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <button type="button" onclick="openCheckoutModal('${plan.id}')" class="${btnClass}">
+                            Pilih Paket
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle Billing Monthly / Yearly
+        const btnMonthly = document.getElementById('btnMonthly');
+        const btnYearly = document.getElementById('btnYearly');
+
+        function setBilling(yearly) {
+            isYearly = yearly;
+            if (isYearly) {
+                btnYearly.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian';
+                btnMonthly.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+            } else {
+                btnMonthly.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian';
+                btnYearly.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+            }
+            
+            // Smooth visual update
+            const grid = document.getElementById('pricingGrid');
+            grid.classList.add('opacity-50');
+            setTimeout(() => {
+                renderPlans();
+                grid.classList.remove('opacity-50');
+            }, 120);
+        }
+
+        btnMonthly.addEventListener('click', () => setBilling(false));
+        btnYearly.addEventListener('click', () => setBilling(true));
+
+        // Region Filter Buttons
+        function selectRegionFilter(regionName) {
+            selectedRegion = regionName;
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                if (btn.dataset.region === regionName) {
+                    btn.className = 'region-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyanNeon/20 text-cyanNeon border border-cyanNeon/50';
+                } else {
+                    btn.className = 'region-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-cyanNeon/40';
+                }
+            });
+            renderPlans();
+        }
+
+        document.querySelectorAll('.region-btn').forEach(btn => {
+            btn.addEventListener('click', () => selectRegionFilter(btn.dataset.region));
+        });
+
+        // Checkout Modal Logic
+        const modal = document.getElementById('checkoutModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const checkoutForm = document.getElementById('checkoutForm');
+
+        function openCheckoutModal(planId) {
+            activePlan = vpsPlans.find(p => p.id === planId);
+            if (!activePlan) return;
+
+            const pricing = calculatePrice(activePlan.monthlyPrice);
+            document.getElementById('modalPlanSubtitle').textContent = `Paket: ${activePlan.name}`;
+            document.getElementById('summaryPlanName').textContent = activePlan.name;
+            document.getElementById('summaryPlanSpec').textContent = activePlan.specs.slice(0, 3).join(' • ');
+            document.getElementById('summaryPrice').textContent = formatRupiah(pricing.total);
+            document.getElementById('summaryCycle').textContent = isYearly ? 'per tahun (Hemat 20%)' : 'per bulan';
+            document.getElementById('locationSelect').value = selectedRegion;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Kirim Pesanan via WhatsApp
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!activePlan) return;
+
+            const os = document.getElementById('osSelect').value;
+            const loc = document.getElementById('locationSelect').value;
+            const hostname = document.getElementById('hostnameInput').value.trim() || 'srv-andika-01';
+            const payment = document.getElementById('paymentSelect').value;
+            const pricing = calculatePrice(activePlan.monthlyPrice);
+            const periode = isYearly ? 'Tahunan (Diskon 20%)' : 'Bulanan';
+
+            const message = 
+`Halo Admin *AndikaStore*! Saya ingin memesan Cloud VPS dengan detail berikut:
+
+*Paket:* ${activePlan.name}
+*Periode:* ${periode}
+*Total Harga:* ${formatRupiah(pricing.total)}
+*Lokasi Server:* ${loc}
+*Sistem Operasi:* ${os}
+*Hostname:* ${hostname}
+*Metode Pembayaran:* ${payment}
+
+Mohon informasi instruksi pembayarannya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+            closeModal();
+        });
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        // Live Ping Simulation
+        function updateLivePing() {
+            const sg = Math.floor(Math.random() * 5) + 10; // 10-14ms
+            const id = Math.floor(Math.random() * 4) + 6;  // 6-9ms
+            const jp = Math.floor(Math.random() * 8) + 45; // 45-52ms
+
+            document.getElementById('ping-sg').textContent = `${sg} ms`;
+            document.getElementById('ping-id').textContent = `${id} ms`;
+            document.getElementById('ping-jp').textContent = `${jp} ms`;
+            document.getElementById('terminal-time').textContent = new Date().toLocaleTimeString('id-ID');
+        }
+
+        // Initial Render & Interval
+        renderPlans();
+        setInterval(updateLivePing, 2500);
+    </script>
+</body>
+</html>
